@@ -44,7 +44,8 @@ public class TestHarness {
         System.out.println("countLeaves: " + bst.countLeaves());
         System.out.println("countParents: " + bst.countParents());
 
-        assert bst.countLeaves() + bst.countParents() == bst.countNodes() : "Leaves + parents should equal the # of nodes";
+        assert bst.countLeaves() + bst.countParents() == bst.countNodes()
+                : "Leaves + parents should equal the # of nodes";
 
         BST<Integer, Integer> bst2 = new BST<Integer, Integer>();
         System.out.println("Empty tree");
@@ -62,6 +63,17 @@ public class TestHarness {
 
         System.out.println("smallCount: " + smallCount(bst2.root(), 10));
 
+        BST<Character, Character> charTree = new BST<Character, Character>();
+
+        System.out.println("Char treeeeeeeeeeeeeee");
+        for (int i = 0; i < 10; i++) {
+
+            char c = (char) (random(26) + 65);
+            charTree.insert(c, c);
+        }
+        System.out.println("Character tree: " + charTree);
+        System.out.print("printRange: ");
+        printRange(charTree.root(), 'A', 'M');
     }
 
     /**
@@ -73,13 +85,15 @@ public class TestHarness {
      * @return The string of the elements in the range
      */
 
-    public static void printRange(BSTNode<Integer, Integer> rt, int low, int high) {
+    public static <K extends Comparable<? super K>, V> void printRange(
+            BSTNode<K, V> rt, K low, K high) {
         String output = new String();
         output += printRangeHelp(rt, low, high);
         System.out.println(output);
     }
 
-    public static String printRangeHelp(BSTNode<Integer, Integer> rt, int low, int high) {
+    public static <K extends Comparable<? super K>, V> String printRangeHelp(
+            BSTNode<K, V> rt, K low, K high) {
         String output = new String();
 
         if (rt == null) {
@@ -87,21 +101,22 @@ public class TestHarness {
         }
 
         if (rt.isLeaf()) {
-            if (rt.key() >= low && rt.key() <= high) {
+            if (rt.key().compareTo(low) >= 0 && rt.key().compareTo(high) <= 0) {
                 output += rt.element() + " ";
                 return output;
             } else {
                 return output;
             }
         }
-
-        if (rt.key() >= low && rt.key() <= high) {
+        if (rt.key().compareTo(low) >= 0 && rt.key().compareTo(high) <= 0) {
             output += rt.element() + " ";
             output += printRangeHelp(rt.left(), low, high);
             output += printRangeHelp(rt.right(), low, high);
-        } else if (rt.key() < low) {
+            // } else if (rt.key() < low) {
+        } else if (rt.key().compareTo(low) < 0) {
             output += printRangeHelp(rt.right(), low, high);
-        } else if (rt.key() > high) {
+            // } else if (rt.key() > high) {
+        } else if (rt.key().compareTo(high) > 0) {
             output += printRangeHelp(rt.left(), low, high);
         }
 
@@ -125,6 +140,7 @@ public class TestHarness {
         return out;
 
     }
+
     public void sumVisit(Integer element) {
         out += element;
     }
