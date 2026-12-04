@@ -8,6 +8,13 @@
             "type": "java",
             "name": "TestHarness",
             "request": "launch",
+            "mainClass": "project4.TestHarness",
+            "projectName": "cs_113aa192"
+        },
+        {
+            "type": "java",
+            "name": "TestHarness",
+            "request": "launch",
             "mainClass": "project3.TestHarness",
             "projectName": "cs_113aa192"
         },
