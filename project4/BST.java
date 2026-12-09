@@ -11,8 +11,8 @@ import java.lang.Comparable;
  */
 class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> {
 
-    private BSTNode<Key, E> root;   // Root of the BST
-    int nodecount;                  // Number of nodes in the BST
+    private BSTNode<Key, E> root; // Root of the BST
+    int nodecount; // Number of nodes in the BST
 
     /**
      * Constructor
@@ -48,7 +48,7 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
      * @return The record removed, null if there is none.
      */
     public E remove(Key k) {
-        E temp = findhelp(root, k);   // First find it
+        E temp = findhelp(root, k); // First find it
         if (temp != null) {
             root = removehelp(root, k); // Now remove it
             nodecount--;
@@ -85,7 +85,7 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
     public int size() {
         return nodecount;
     }
-    
+
     /**
      * @return A pointer to the root node of the tree.
      */
@@ -164,7 +164,8 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
         return rt;
     }
 
-    private void printhelp(BSTNode<Key, E> rt, StringBuilder out, String padding, String pointer, boolean hasRightSibling) {
+    private void printhelp(BSTNode<Key, E> rt, StringBuilder out, String padding, String pointer,
+            boolean hasRightSibling) {
         if (rt == null) {
             return;
         }
@@ -188,20 +189,43 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
         printhelp(rt.right(), out, paddingForBoth, pointerForRight, false);
     }
 
-
     public String toString() {
         if (root == null)
             return "";
-        
+
         StringBuilder out = new StringBuilder();
         out.append(root.element());
-        
+
         String pointerRight = "└──";
         String pointerLeft = (root.right() != null) ? "├──" : "└──";
-        
+
         printhelp(root.left(), out, "", pointerLeft, root.right() != null);
         printhelp(root.right(), out, "", pointerRight, false);
         return out.toString();
+    }
+
+    public int height() {
+        return heightHelp(root);
+    }
+
+    private int heightHelp(BSTNode<Key, E> rt) {
+        if (rt == null) {
+            return 0;
+        }
+        int height = 1;
+        int heightR = 0;
+        int heightL = 0;
+        if (rt.isLeaf()) {
+            return 1;
+        }
+        if (rt.left() != null) {
+            heightR = heightHelp(rt.left());
+        }
+        if (rt.right() != null) {
+            heightL = heightHelp(rt.right());
+        }
+        height += Math.max(heightL, heightR);
+        return height;
     }
 
 }

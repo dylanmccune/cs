@@ -1,0 +1,171 @@
+
+Project #4
+Binary Trees and Heaps
+
+Instructions
+
+This project will test your practical understanding of recursion as well as your ability to work with Shaffer's implementation of the Binary Search Tree and Heap data structures
+All code must be submitted by 10:30am Thursday 12/17/26
+DO NOT WAIT UNTIL THE LAST MINUTE!
+If you have any questions, ask me sooner rather than later
+If you run into algorithmic questions or syntactical problems, you should research - but all work that you submit must be your own
+In accordance with the HRS Generative AI Policy, this project may use "AI Planning"
+YOU MUST SUBMIT THE CHAT LOG
+
+Instructions: Create the Project
+
+Download the Project4 ZIP file from the class webpage and import it into NetBeans (File->Import Project)
+Rename the project to include your first initial and last name
+E.g. "Project4-MBeck"
+The BST class includes a toString() method and associated methods that enables you to easily print out the contents and structure of a BST object
+I've included a test harness that creates a BST of integers, then calls some of the methods you'll be implementing for this project 
+Make sure the project compiles and runs
+At this point you should see a printout of the preconstructed BST object, but no results yet for the two method calls
+
+Instructions: Task #1
+
+In the BST class, create a method declaration for a function called height()
+Implement this method as a recursive function that returns the height of the tree
+Recall that the height of a tree is the length of the path from the root node to the furthest leaf node
+Update the test harness main() method to test and print the results of your function
+Hint: my result for the BST created in this test harness is a height of 11
+
+Instructions: Task #2
+
+In the test harness file, implement the recursive function printGrandkidsOfThrees() that, given a pointer to the root node of a BST storing integer elements, performs a pre-order traversal of the binary tree and prints the element of every node whose grandparent has an element that is a multiple of three
+Hint: you may want to create a recursive helper function to print the grandchildren once a suitable grandparent is identified. Grandchildren are two levels lower than their grandparent. My helper function header:
+
+public static void printGrandkids(BSTNode rt, int level)
+
+Instructions: Task #2
+
+For instance, given this tree, where 72 and 33 are divisible by 3:
+
+
+
+
+
+
+
+
+
+
+printGrandkidsOfThrees() => 25 35 84 159 19 32 34
+72
+33
+25
+19
+32
+35
+34
+127
+84
+82
+120
+159
+135
+177
+
+Instructions: Task #3
+
+In the test harness file, implement a recursive function printGreatGrandparents() that, given a pointer to the root node of a BST, performs a pre-order traversal the binary tree and prints the element of every node which has at least four great-grandchildren
+Hint: break down this problem into its components. You may want to create a recursive helper function to count the number of great-grandchildren. Great-grandchildren are nodes that are three levels lower than their great-grandparent. My helper function header:
+
+public static int countGreatGrandkids(BSTNode rt, int level)
+
+
+Instructions: Task #3
+
+For instance, given this tree, only 72 has 4+ great-grandchildren:
+
+
+
+
+
+
+
+
+
+
+printGreatGrandparents() => 72
+72
+33
+25
+19
+32
+35
+34
+127
+84
+82
+120
+159
+135
+177
+
+Instructions: Task #4
+
+The code I provided to you calls these printGrandkidsOfThrees() and printGreatGrandparents() routines on one specific preconstructed BST object, and informs you what the expected output should be
+However, my test harness code does not comprehensively test these routines on all edge cases of possible BST configurations
+Your task is to add code to the test harness to test the printGrandkidsOfThrees() and printGreatGrandparents() routines under all possible conditions
+Hint: what states of possible BSTs should you test?
+
+Instructions: Task #5
+
+I've included Shaffer's MaxHeap code in the project ZIP
+Your first task is to create a simple toString() method for the MaxHeap class that returns a String consisting of every element in the Heap in the order they are arranged in the Heap array
+In other words, simply iterate through the array and construct the output String as you go
+Your output should look like: "197, 195, 192, 185, [...], 0"
+Note the commas and spaces, and where they are
+Hint: look at the BST class to see how we used the StringBuilder class and its append() method
+But for now, don't worry about the tree structure
+The whole method should end up around 5 lines of code
+
+Instructions: Task #6
+
+Your next task is to write some test cases for the MaxHeap class in your test harness
+Think about what methods to test, under what conditions
+Add your tests to your test harness main() method under the existing task #2 & task #3 calls
+Compile and run the project and confirm that Shaffer's MaxHeap implementation works correctly as expected
+Pay attention to the output! Visualize the linear array printout as a binary tree and confirm that the tree conforms to the max-heap structure
+
+Instructions: Task #7
+
+Now, create a new class called MinHeap
+Copy over the code from the MaxHeap class and adapt it for min-heap operation
+Change the removemax() method to removemin()
+Consult the textbook section 5.5 (PDF page 199-206, book page 180-187) if you need a refresher on how the Heap data structure is organized and how a min-heap differs from a max-heap
+Once you're done adapting Shaffer's code, instantiate a MinHeap object in your test harness and duplicate your MaxHeap tests
+Confirm that the array contents look reasonable for your test data: e.g. is your smallest value the root of the tree?
+
+Instructions: Task #8
+
+The toString() method from task #5 is simplistic, only printing elements in the order of the array, not in a tree structure
+Examine the more sophisticated BST class toString() method and associated recursive helper function
+Adapt the BST approach for the MaxHeap and MinHeap classes
+Hint: there are no "null" nodes in array-based binary trees - instead, the MaxHeap/MinHeap classes throw assert errors if children don't exist
+One approach would be to create private accessor functions that wrap the leftchild() and rightchild() methods in try/catch clauses and return a flag (e.g. -1) if children don't exist
+
+Instructions: Task #9
+
+TBD
+
+Submission
+
+To submit your code on HRSConnect, you must export it
+Highlight your project in the Projects browser on the left pane, then click the "File" menu -> "Export Project" -> "To Zip…"
+
+Submission
+
+Click on the "Browse" button next to the "Build ZIP:" field and select a convenient location for your export file (e.g. Desktop)
+Hit the "Export" button and upload the resulting file to HRSConnect
+
+Grading
+
+Full credit will be given if all of the following criteria are met:
+Your project compiles
+Your code is clean and is documented correctly
+You create the test harness and test your code across all edge cases
+Your new code executes correctly when dropped into my test harness
+Partial credit will be given if only some of the criteria are met
+Test your code before submitting!
