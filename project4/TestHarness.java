@@ -44,19 +44,54 @@ public class TestHarness {
         System.out.println("  height (actual): " + bst.height());
         assert bst.height() == 11 : "error in height() method, expected 11, got " + bst.height();
 
-        // BST<Integer, Integer> small = new BST<>();
-        // small.insert(10, 10);
-        // small.insert(3, 3);
-        // small.insert(2, 2);
-        // small.insert(0, 0);
-        // small.insert(50, 50);
-        // small.insert(25, 25);
-        // System.out.println(small.toString());
-        // System.out.println(small.height());
+        BST<Integer, Integer> small = new BST<>();
+        small.insert(12, 12);
+        small.insert(3, 3);
+        small.insert(2, 2);
+        small.insert(0, 0);
+        small.insert(50, 50);
+        small.insert(65, 65);
+        small.insert(24, 24);
+        System.out.println(small.toString());
+        System.out.println("Height: " + small.height());
+        printGrandkidsOfThrees(small.root());
     }
 
     public static void printGrandkidsOfThrees(BSTNode<Integer, Integer> rt) {
-        // YOUR CODE HERE
+        if (rt != null) {
+            if (rt.element() % 3 == 0) {
+                printGrandkids(rt);
+            }
+            if (rt.left() != null) {
+                printGrandkidsOfThrees(rt.left());
+            }
+            if (rt.right() != null) {
+                printGrandkidsOfThrees(rt.right());
+            }
+        }
+    }
+
+    public static void printGrandkids(BSTNode<Integer, Integer> rt) {
+        if (rt != null) {
+            if (rt.left() != null) {
+                if (rt.left().left() != null) {
+                    System.out.print(rt.left().left().element() + " ");
+                }
+                if (rt.left().right() != null) {
+                    System.out.print(rt.left().right().element() + " ");
+                }
+            }
+
+            if (rt.right() != null) {
+                if (rt.right().left() != null) {
+                    System.out.print(rt.right().left().element() + " ");
+                }
+                if (rt.right().right() != null) {
+                    System.out.print(rt.right().right().element() + " ");
+                }
+
+            }
+        }
     }
 
     public static void printGreatGrandparents(BSTNode rt) {
