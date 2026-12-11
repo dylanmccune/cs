@@ -46,8 +46,10 @@ public class TestHarness {
 
         BST<Integer, Integer> small = new BST<>();
         small.insert(12, 12);
-        small.insert(3, 3);
+        small.insert(5, 5);
         small.insert(2, 2);
+        small.insert(6, 6);
+        small.insert(3, 3);
         small.insert(0, 0);
         small.insert(50, 50);
         small.insert(65, 65);
@@ -55,6 +57,8 @@ public class TestHarness {
         System.out.println(small.toString());
         System.out.println("Height: " + small.height());
         printGrandkidsOfThrees(small.root());
+        System.out.println();
+        System.out.println(countGreatGrandkids(small.root()));
     }
 
     public static void printGrandkidsOfThrees(BSTNode<Integer, Integer> rt) {
@@ -95,6 +99,57 @@ public class TestHarness {
     }
 
     public static void printGreatGrandparents(BSTNode rt) {
-        // YOUR CODE HERE
+        if (countGreatGrandkids(rt) >= 4) {
+            System.out.print(rt.element() + " ");
+        }
+        if (rt.left() != null) {
+            printGreatGrandparents(rt.left());
+        }
+        if (rt.right() != null) {
+            printGreatGrandparents(rt.right());
+        }
+
+    }
+
+    public static int countGreatGrandkids(BSTNode rt) {
+        if (rt == null || rt.isLeaf()) {
+            return 0;
+        }
+        int count = 0;
+        if (rt.left() != null) {
+            count += countGrandKids(rt.left());
+        }
+        if (rt.right() != null) {
+            count += countGrandKids(rt.right());
+        }
+        return count;
+    }
+
+    public static int countGrandKids(BSTNode rt) {
+        if (rt == null || rt.isLeaf()) {
+            return 0;
+        }
+        int count = 0;
+        if (rt.left() != null) {
+            count += countKids(rt.left());
+        }
+        if (rt.right() != null) {
+            count += countKids(rt.right());
+        }
+        return count;
+    }
+
+    public static int countKids(BSTNode rt) {
+        if (rt == null || rt.isLeaf()) {
+            return 0;
+        }
+        int count = 0;
+        if (rt.left() != null) {
+            count++;
+        }
+        if (rt.right() != null) {
+            count++;
+        }
+        return count;
     }
 }
