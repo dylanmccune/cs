@@ -22,13 +22,13 @@ public class MaxHeap<E extends Comparable<? super E>> {
         Heap = h;
         n = num;
         size = max;
-        buildheap();
+        buildHeap();
     }
 
     /**
      * @return Current size of the heap
      */
-    public int heapsize() {
+    public int heapSize() {
         return n;
     }
 
@@ -42,7 +42,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     /**
      * @return Position for left child of pos
      */
-    public int leftchild(int pos) {
+    public int leftChild(int pos) {
         assert pos < n / 2 : "Position has no left child";
         return 2 * pos + 1;
     }
@@ -50,7 +50,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     /**
      * @return Position for right child of pos
      */
-    public int rightchild(int pos) {
+    public int rightChild(int pos) {
         assert pos < (n - 1) / 2 : "Position has no right child";
         return 2 * pos + 2;
     }
@@ -80,7 +80,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     /**
      * Heapify contents of Heap
      */
-    public void buildheap() {
+    public void buildHeap() {
         for (int i = n / 2 - 1; i >= 0; i--) {
             siftdown(i);
         }
@@ -92,7 +92,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     private void siftdown(int pos) {
         assert (pos >= 0) && (pos < n) : "Illegal heap position";
         while (!isLeaf(pos)) {
-            int j = leftchild(pos);
+            int j = leftChild(pos);
             if ((j < (n - 1)) && (Heap[j].compareTo(Heap[j + 1]) < 0)) {
                 j++; // j is now index of child with greater value
             }
@@ -107,7 +107,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     /**
      * Remove and return maximum value
      */
-    public E removemax() {
+    public E removeMax() {
         assert n > 0 : "Removing from empty heap";
         swap(Heap, 0, --n); // Swap maximum with last value
         if (n != 0) // Not on last element
