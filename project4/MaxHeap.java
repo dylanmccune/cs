@@ -153,9 +153,9 @@ public class MaxHeap<E extends Comparable<? super E>> {
 
     public String toString() {
         StringBuilder s = new StringBuilder("");
-        for (int i = 0; i < Heap.length; i++) {
+        for (int i = 0; i < n; i++) {
             s.append(Heap[i]);
-            if (i + 1 < Heap.length) {
+            if (i + 1 < n) {
                 s.append(", ");
             }
         }

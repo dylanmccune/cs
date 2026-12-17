@@ -59,6 +59,15 @@ public class TestHarness {
         printGrandkidsOfThrees(small.root());
         System.out.println();
         System.out.println(countGreatGrandkids(small.root()));
+
+        System.out.println("Testing MaxHeap...");
+
+        MaxHeap<Integer> heap = new MaxHeap<>(new Integer[10], 0, 10);
+        for (int i = 0; i < 10; i++) {
+            heap.insert(i);
+        }
+        System.out.println("Heap toSting(): " + heap.toString());
+        assert heap.toString() == "9, 8, 5, 6, 7, 1, 4, 0, 3, 2" : "Error in heap toString";
     }
 
     public static void printGrandkidsOfThrees(BSTNode<Integer, Integer> rt) {
