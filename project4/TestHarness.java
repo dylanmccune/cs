@@ -63,11 +63,30 @@ public class TestHarness {
         System.out.println("Testing MaxHeap...");
 
         MaxHeap<Integer> heap = new MaxHeap<>(new Integer[10], 0, 10);
+
+        assert heap.toString() == "" : "empty heap toString() should return empty string, got " + heap.toString();
+        assert heap.heapSize() == 0 : "empty heap should have size 0, got " + heap.heapSize();
         for (int i = 0; i < 10; i++) {
             heap.insert(i);
+            assert heap.heapSize() == i : "Expected heap to have size of " + i + ", got " + heap.heapSize();
         }
         System.out.println("Heap toSting(): " + heap.toString());
         assert heap.toString() == "9, 8, 5, 6, 7, 1, 4, 0, 3, 2" : "Error in heap toString";
+
+        for (int i = 9; i >= 0; i--) {
+            int n = heap.removeMax();
+            assert heap.heapSize() == i : "Expected heap to have size of " + i + ", got " + heap.heapSize();
+            assert n == i : "Error in removeMax; expected " + i + ", got " + n;
+        }
+
+        heap.insert(null);
+
+        Integer[] arr2 = { 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5 };
+
+        MaxHeap<Integer> heap2 = new MaxHeap<>(arr2, arr2.length, arr2.length);
+        System.out.println("Heap2 toString(): " + heap2.toString());
+
+
     }
 
     public static void printGrandkidsOfThrees(BSTNode<Integer, Integer> rt) {
