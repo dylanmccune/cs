@@ -86,6 +86,29 @@ public class TestHarness {
         MaxHeap<Integer> heap2 = new MaxHeap<>(arr2, arr2.length, arr2.length);
         System.out.println("Heap2 toString(): " + heap2.toString());
 
+        System.out.println("Testing MinHeap...");
+
+        MinHeap<Integer> minHeap = new MinHeap<>(new Integer[10], 0, 10);
+
+        assert minHeap.toString() == "" : "empty heap toString() should return empty string, got " + minHeap.toString();
+        assert minHeap.heapSize() == 0 : "empty heap should have size 0, got " + minHeap.heapSize();
+        for (int i = 0; i < 10; i++) {
+            minHeap.insert(i);
+            assert minHeap.heapSize() == i : "Expected heap to have size of " + i + ", got " + minHeap.heapSize();
+        }
+        System.out.println("Heap toSting(): " + minHeap.toString());
+        assert minHeap.toString() == "0, 1, 2, 3, 4, 5, 6, 7, 8, 9" : "Error in heap toString";
+
+        for (int i = 9; i >= 0; i--) {
+            int n = minHeap.removeMin();
+            assert minHeap.heapSize() == i : "Expected heap to have size of " + i + ", got " + minHeap.heapSize();
+            assert n == i : "Error in removeMax; expected " + i + ", got " + n;
+        }
+
+        minHeap.insert(null);
+
+        MinHeap<Integer> minHeap2 = new MinHeap<>(arr2, arr2.length, arr2.length);
+        System.out.println("Heap2 toString(): " + minHeap2.toString());
 
     }
 
