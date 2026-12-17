@@ -11,9 +11,9 @@ import java.lang.Comparable;
  */
 public class MaxHeap<E extends Comparable<? super E>> {
 
-    private E[] Heap;   // Pointer to the heap array
-    private int size;   // Maximum size of the heap
-    private int n;      // Number of things in heap
+    private E[] Heap; // Pointer to the heap array
+    private int size; // Maximum size of the heap
+    private int n; // Number of things in heap
 
     /**
      * Constructor supporting preloading of heap contents
@@ -69,7 +69,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     public void insert(E val) {
         assert n < size : "Heap is full";
         int curr = n++;
-        Heap[curr] = val;             // Start at end of heap
+        Heap[curr] = val; // Start at end of heap
         // Now sift up until curr's parent's key > curr's key
         while ((curr != 0) && (Heap[curr].compareTo(Heap[parent(curr)]) > 0)) {
             swap(Heap, curr, parent(curr));
@@ -100,7 +100,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
                 return;
             }
             swap(Heap, pos, j);
-            pos = j;  // Move down
+            pos = j; // Move down
         }
     }
 
@@ -112,7 +112,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
         swap(Heap, 0, --n); // Swap maximum with last value
         if (n != 0) // Not on last element
         {
-            siftdown(0);   // Put new heap root val in correct place
+            siftdown(0); // Put new heap root val in correct place
         }
         return Heap[n];
     }
@@ -137,16 +137,29 @@ public class MaxHeap<E extends Comparable<? super E>> {
         }
         return Heap[n];
     }
-    
-    /** Swap two Objects in an array
-      @param A The array
-      @param p1 Index of one Object in A
-      @param p2 Index of another Object A
-  */
-  public static <E> void swap(E[] A, int p1, int p2) {
-    E temp = A[p1];
-	A[p1] = A[p2];
-	A[p2] = temp;
-  }
-  
+
+    /**
+     * Swap two Objects in an array
+     * 
+     * @param A  The array
+     * @param p1 Index of one Object in A
+     * @param p2 Index of another Object A
+     */
+    public static <E> void swap(E[] A, int p1, int p2) {
+        E temp = A[p1];
+        A[p1] = A[p2];
+        A[p2] = temp;
+    }
+
+    public String toString() {
+        StringBuilder s = new StringBuilder("");
+        for (int i = 0; i < Heap.length; i++) {
+            s.append(Heap[i]);
+            if (i + 1 < Heap.length) {
+                s.append(", ");
+            }
+        }
+        return s.toString();
+    }
+
 }
