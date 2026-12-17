@@ -5,6 +5,7 @@
 package project4;
 
 import java.lang.Comparable;
+import java.security.Key;
 
 /**
  * Max-heap implementation
@@ -53,6 +54,14 @@ public class MaxHeap<E extends Comparable<? super E>> {
     public int rightChild(int pos) {
         assert pos < (n - 1) / 2 : "Position has no right child";
         return 2 * pos + 2;
+    }
+
+    public boolean hasRightChild(int pos) {
+        return pos < (n - 1) / 2;
+    }
+
+    public boolean hasLeftChild(int pos) {
+        return pos < (n) / 2;
     }
 
     /**
@@ -151,7 +160,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
         A[p2] = temp;
     }
 
-    public String toString() {
+    public String toStringBasic() {
         StringBuilder s = new StringBuilder("");
         for (int i = 0; i < n; i++) {
             s.append(Heap[i]);
@@ -160,6 +169,52 @@ public class MaxHeap<E extends Comparable<? super E>> {
             }
         }
         return s.toString();
+    }
+
+    private void printhelp(int rt, StringBuilder out, String padding, String pointer,
+            boolean hasRightSibling) {
+        if (rt >= n) {
+            return;
+        }
+        out.append("\n");
+        out.append(padding);
+        out.append(pointer);
+        out.append(Heap[rt]);
+
+        StringBuilder paddingBuilder = new StringBuilder(padding);
+        if (hasRightSibling) {
+            paddingBuilder.append("│  ");
+        } else {
+            paddingBuilder.append("   ");
+        }
+
+        String paddingForBoth = paddingBuilder.toString();
+        String pointerForRight = "└──";
+        String pointerForLeft = (hasRightChild(rt)) ? "├──" : "└──";
+
+        if (hasLeftChild(rt)) {
+            printhelp(leftChild(rt), out, paddingForBoth, pointerForLeft, hasRightChild(rt));
+        }
+        if (hasRightChild(rt)) {
+            printhelp(rightChild(rt), out, paddingForBoth, pointerForRight, false);
+        }
+    }
+
+    public String toString() {
+        if (n == 0) {
+            return "";
+        }
+
+        StringBuilder out = new StringBuilder();
+        out.append("\n");
+        out.append(Heap[0]);
+
+        String pointerRight = "└──";
+        String pointerLeft = (hasRightChild(0)) ? "├──" : "└──";
+
+        printhelp(leftChild(0), out, "", pointerLeft, hasRightChild(0));
+        printhelp(rightChild(0), out, "", pointerRight, false);
+        return out.toString();
     }
 
 }

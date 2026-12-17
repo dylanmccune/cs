@@ -68,10 +68,10 @@ public class TestHarness {
         assert heap.heapSize() == 0 : "empty heap should have size 0, got " + heap.heapSize();
         for (int i = 0; i < 10; i++) {
             heap.insert(i);
-            assert heap.heapSize() == i : "Expected heap to have size of " + i + ", got " + heap.heapSize();
+            assert heap.heapSize() == i + 1 : "Expected heap to have size of " + (i + 1) + ", got " + heap.heapSize();
         }
-        System.out.println("Heap toSting(): " + heap.toString());
-        assert heap.toString() == "9, 8, 5, 6, 7, 1, 4, 0, 3, 2" : "Error in heap toString";
+        System.out.println("Heap toSting(): " + heap.toStringBasic());
+        assert heap.toStringBasic().strip().equals("9, 8, 5, 6, 7, 1, 4, 0, 3, 2") : "Error in heap toString, got " + heap.toStringBasic();
 
         for (int i = 9; i >= 0; i--) {
             int n = heap.removeMax();
@@ -94,15 +94,15 @@ public class TestHarness {
         assert minHeap.heapSize() == 0 : "empty heap should have size 0, got " + minHeap.heapSize();
         for (int i = 0; i < 10; i++) {
             minHeap.insert(i);
-            assert minHeap.heapSize() == i : "Expected heap to have size of " + i + ", got " + minHeap.heapSize();
+            assert minHeap.heapSize() == i + 1 : "Expected heap to have size of " + (i + 1) + ", got " + minHeap.heapSize();
         }
         System.out.println("Heap toSting(): " + minHeap.toString());
-        assert minHeap.toString() == "0, 1, 2, 3, 4, 5, 6, 7, 8, 9" : "Error in heap toString";
+        assert minHeap.toStringBasic().equals("0, 1, 2, 3, 4, 5, 6, 7, 8, 9") : "Error in heap toString";
 
-        for (int i = 9; i >= 0; i--) {
+        for (int i = 0; i < 10; i++) {
             int n = minHeap.removeMin();
-            assert minHeap.heapSize() == i : "Expected heap to have size of " + i + ", got " + minHeap.heapSize();
-            assert n == i : "Error in removeMax; expected " + i + ", got " + n;
+            assert minHeap.heapSize() == 9 - i : "Expected heap to have size of " + (9 - i) + ", got " + minHeap.heapSize();
+            assert n == i : "Error in removeMin; expected " + i + ", got " + n;
         }
 
         minHeap.insert(null);
